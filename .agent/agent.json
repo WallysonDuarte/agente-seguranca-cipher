@@ -148,6 +148,16 @@
       "description": "Planejar e executar verificações externas autorizadas, gratuitas e não destrutivas contra sites, com descoberta de ativos, HTTP, portas permitidas e evidência reproduzível. Não executa exploração, credential stuffing, exfiltração ou bypass."
     },
     {
+      "slug": "regra-entrega-obrigatoria",
+      "title": "Regra obrigatória de entrega",
+      "description": "Regra obrigatória de entrega de toda atividade: documentar antes (blueprint, casos de uso e checklist), testar no sistema com build de produção, revisar com subagente antes do PR e relatar com evidência."
+    },
+    {
+      "slug": "relatorio-completo",
+      "title": "Relatório Completo de Domínio (HTML + PDF)",
+      "description": "Gera o relatório completo de segurança de um domínio ou subdomínio em HTML exportável para PDF, consolidando os pontos levantados pelas demais skills."
+    },
+    {
       "slug": "revisao-pre-pr",
       "title": "Revisão pré-PR por lentes",
       "description": "Revisão obrigatória antes de commit final, PR ou entrega, feita por subagente com contexto novo, usando lentes escolhidas pelo risco do diff. Somente leitura."

@@ -1,14 +1,52 @@
 # Instalar o agente Cipher
 
-Este agente é um conjunto de arquivos markdown: uma definição (`AGENT.md`) e várias skills
-(`skills/<slug>/SKILL.md`). Funciona em qualquer CLI de agente; o que muda é onde os
-arquivos são colocados.
+Este agente é um conjunto de arquivos markdown: uma definição (`AGENT.md`) e as skills que ele
+referencia, cada uma no próprio repositório `skill-<skill>` (`SKILL.md`). Funciona em qualquer CLI
+de agente; o que muda é onde os arquivos são colocados.
 
 ## 1. Clonar
 
 ```bash
 git clone https://github.com/WallysonDuarte/agente-seguranca-cipher.git
 cd agente-seguranca-cipher
+
+# skills referenciadas pelo agente
+mkdir -p skills
+git clone https://github.com/WallysonDuarte/skill-auditoria-de-aplicacao.git skills/auditoria-de-aplicacao
+git clone https://github.com/WallysonDuarte/skill-endurecimento-de-infraestrutura.git skills/endurecimento-de-infraestrutura
+git clone https://github.com/WallysonDuarte/skill-gestao-de-segredos.git skills/gestao-de-segredos
+git clone https://github.com/WallysonDuarte/skill-autenticacao-e-sessao.git skills/autenticacao-e-sessao
+git clone https://github.com/WallysonDuarte/skill-resposta-a-incidente.git skills/resposta-a-incidente
+git clone https://github.com/WallysonDuarte/skill-auditoria-codigo-seguranca.git skills/auditoria-codigo-seguranca
+git clone https://github.com/WallysonDuarte/skill-auditoria-de-dependencias.git skills/auditoria-de-dependencias
+git clone https://github.com/WallysonDuarte/skill-relatorio-seguranca-pdf.git skills/relatorio-seguranca-pdf
+git clone https://github.com/WallysonDuarte/skill-triagem-de-cve.git skills/triagem-de-cve
+git clone https://github.com/WallysonDuarte/skill-verificacao-cve-servidor-web.git skills/verificacao-cve-servidor-web
+git clone https://github.com/WallysonDuarte/skill-verificacao-cve-por-banner.git skills/verificacao-cve-por-banner
+git clone https://github.com/WallysonDuarte/skill-admin-tema-negocio.git skills/admin-tema-negocio
+git clone https://github.com/WallysonDuarte/skill-blueprint-da-atividade.git skills/blueprint-da-atividade
+git clone https://github.com/WallysonDuarte/skill-casos-de-uso.git skills/casos-de-uso
+git clone https://github.com/WallysonDuarte/skill-catalogo-landingpage.git skills/catalogo-landingpage
+git clone https://github.com/WallysonDuarte/skill-checklist-da-atividade.git skills/checklist-da-atividade
+git clone https://github.com/WallysonDuarte/skill-checklist-de-atividades.git skills/checklist-de-atividades
+git clone https://github.com/WallysonDuarte/skill-construcao-de-servidor-mcp.git skills/construcao-de-servidor-mcp
+git clone https://github.com/WallysonDuarte/skill-consulta-de-documentacao-oficial.git skills/consulta-de-documentacao-oficial
+git clone https://github.com/WallysonDuarte/skill-contrato-front-back.git skills/contrato-front-back
+git clone https://github.com/WallysonDuarte/skill-deploy-seguro.git skills/deploy-seguro
+git clone https://github.com/WallysonDuarte/skill-economia-de-tokens.git skills/economia-de-tokens
+git clone https://github.com/WallysonDuarte/skill-memoria-e-historico.git skills/memoria-e-historico
+git clone https://github.com/WallysonDuarte/skill-migracao-canario.git skills/migracao-canario
+git clone https://github.com/WallysonDuarte/skill-nginx-vhost-seguro.git skills/nginx-vhost-seguro
+git clone https://github.com/WallysonDuarte/skill-padrao-de-projeto.git skills/padrao-de-projeto
+git clone https://github.com/WallysonDuarte/skill-padrao-frontend.git skills/padrao-frontend
+git clone https://github.com/WallysonDuarte/skill-penteste-online-gratis.git skills/penteste-online-gratis
+git clone https://github.com/WallysonDuarte/skill-regra-entrega-obrigatoria.git skills/regra-entrega-obrigatoria
+git clone https://github.com/WallysonDuarte/skill-relatorio-completo.git skills/relatorio-completo
+git clone https://github.com/WallysonDuarte/skill-revisao-pre-pr.git skills/revisao-pre-pr
+git clone https://github.com/WallysonDuarte/skill-seguranca-login.git skills/seguranca-login
+git clone https://github.com/WallysonDuarte/skill-seguranca-servidor.git skills/seguranca-servidor
+git clone https://github.com/WallysonDuarte/skill-tarefas-utf8.git skills/tarefas-utf8
+git clone https://github.com/WallysonDuarte/skill-teste-no-sistema.git skills/teste-no-sistema
 ```
 
 ## 2. Instalar a CLI e carregar o agente
