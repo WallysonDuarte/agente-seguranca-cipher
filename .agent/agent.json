@@ -61,6 +61,116 @@
       "slug": "verificacao-cve-por-banner",
       "title": "Verificação de CVE por banner (visão externa)",
       "description": "Detecção externa de CVE pelo header Server, com tabela versionada, aviso de backport de distro e severidade limitada para evitar falso positivo."
+    },
+    {
+      "slug": "admin-tema-negocio",
+      "title": "Admin com o tema do negócio (cores primária/secundária no cadastro)",
+      "description": "Admin multi-tenant sem cor de marca fixa - cores primária e secundária do negócio no portfolio, variáveis CSS sempre com fallback, themeColor() para canvas/Chart.js/Leaflet, applyBrandTheme no TenantService, gravar as duas cores no cadastro de cliente novo. Use em admin frontend multi-tenant, cores, tema, portfolio, gráficos do admin."
+    },
+    {
+      "slug": "blueprint-da-atividade",
+      "title": "Blueprint da atividade",
+      "description": "Documento obrigatório ANTES de executar qualquer atividade (código, correção, análise, laudo, configuração): o que será feito, decisões, arquivos afetados, riscos. Atualizado no fim com resultado, commits, testes e lições."
+    },
+    {
+      "slug": "casos-de-uso",
+      "title": "Casos de uso da atividade",
+      "description": "Escrever no mínimo 5 casos de uso (caminho feliz, limites e erros) antes de executar a atividade, e usá-los como roteiro do teste no sistema."
+    },
+    {
+      "slug": "catalogo-landingpage",
+      "title": "Site público de catálogo (área do cliente + PWA + carrinho + filtros no celular)",
+      "description": "Padrão obrigatório de site público de catálogo (05.*.landingpage) que vende ou recebe pedidos pelo AutoVendedor - área do cliente com JWT/OTP, PWA, carrinho com cart-session, filtros no celular, constantes por site, contrato public-chat do backend e as 7 regras aprendidas (Astro :global, dropdown no viewport, ?v= de cache, focusout, CSP estrita, Playwright no celular, permissão de commit em cliente externo). Use em site de catálogo, AutoVendedor, área do cliente, PWA, carrinho, landing page de loja."
+    },
+    {
+      "slug": "checklist-da-atividade",
+      "title": "Checklist da atividade",
+      "description": "Lista de cada arquivo/componente a criar ou alterar e de cada passo de entrega, escrita antes de executar e marcada item a item ao concluir."
+    },
+    {
+      "slug": "checklist-de-atividades",
+      "title": "Checklist de atividades (todo agente)",
+      "description": "Manter o checklist de atividades em andamento e pendentes do agente, separado por projeto, sempre atualizado durante o trabalho."
+    },
+    {
+      "slug": "construcao-de-servidor-mcp",
+      "title": "Construção de servidor MCP",
+      "description": "Constrói servidor MCP (Model Context Protocol) próprio com segurança - quando vale criar, estrutura, transporte stdio ou HTTP só em 127.0.0.1, nunca porta aberta, segredo fora do código, escopo mínimo, ferramentas de leitura primeiro, validação de entrada, testes e documentação. Use em MCP, MCP server, MCP Builder, expor script ou API como ferramenta para Claude Code, Codex ou outro cliente."
+    },
+    {
+      "slug": "consulta-de-documentacao-oficial",
+      "title": "Consulta de documentação oficial da versão instalada",
+      "description": "Antes de usar a API de uma biblioteca ou framework, confirma a versão instalada no projeto (package.json, csproj, lock) e consulta a documentação oficial dessa versão (site oficial, changelog, guia de migração, tipos instalados), registrando a fonte. Nunca confia na memória do modelo. Sem serviço externo de terceiros. Use antes de codar com Angular, .NET, Playwright, SDKs e qualquer dependência."
+    },
+    {
+      "slug": "contrato-front-back",
+      "title": "Contrato frontend-backend",
+      "description": "Auditoria obrigatória do contrato entre service Angular e controller .NET - nomes de query params, filtro no repositório, paths do ApiService, singular/plural pela [Route], body igual ao DTO, campos reais da entidade, datetime-local e fuso de Brasília, paths de exportação. Use ao criar ou alterar service Angular que chama a API, DTO, controller ou rota."
+    },
+    {
+      "slug": "deploy-seguro",
+      "title": "Deploy seguro",
+      "description": "Deploy em servidor sem destruir nada - script remoto seguro (aspas simples, set -eu, validação de variável), backup verificado, destino conferido no NGINX, limpeza com find -delete que preserva appsettings/.env/vault/logs, fluxos .NET e Angular, auditoria pós-deploy e higiene de publish/tar/secrets. Use em deploy, publicar, subir para o servidor, scp, tar, ssh, find -delete, rsync, NGINX root."
+    },
+    {
+      "slug": "economia-de-tokens",
+      "title": "Economia de tokens e comunicação mínima",
+      "description": "Economia de tokens e comunicação mínima - modelo por complexidade (Haiku, Sonnet, Fable), identificar o modelo na primeira linha, leitura cirúrgica com Grep/Glob antes e Read com offset/limit, exemplos OK e RUIM, modo caveman durante a execução. Use ao ler arquivo grande, escolher modelo de subagente, ou sempre que a resposta puder ficar mais curta."
+    },
+    {
+      "slug": "memoria-e-historico",
+      "title": "Memory e history",
+      "description": "Como ler, aplicar e atualizar o memory do projeto, o history e o memory do agente - leitura completa no início, o que vai no memory e o que vai no history, salvar na hora, credencial só por referência, modelo do bloco de history, checklist de aprendizado, limite de 300 linhas. Use no início e no fim de toda atividade, ao salvar memory, ao registrar history e ao achar segredo no memory."
+    },
+    {
+      "slug": "migracao-canario",
+      "title": "Migração com canário",
+      "description": "Regra do canário para migração de dados e mudança de comportamento - aplicar em 1 registro de baixo risco, esperar, validar e só então em massa, com backup antes, worker parado e ordinais reais de enum. Use em updateMany, $set em massa, migração, reprocessar registros, mudar enum ou tipo persistido, reset em massa de senha/token, rotação de chave, limpeza de dados de QA."
+    },
+    {
+      "slug": "nginx-vhost-seguro",
+      "title": "Vhost NGINX seguro",
+      "description": "Vhost NGINX novo ou subdomínio novo com segurança desde o primeiro deploy - CSP com connect-src para a API, Cloudflare Insights, symlink de sites-enabled, 7 headers obrigatórios, hash sha256 em vez de unsafe-inline, vhost de API com proxy_hide_header, diff com o vhost de referência, redirect 80 por regex, Swagger só em desenvolvimento, conferência com curl -sI. Use em vhost novo, subdomínio, white-label, CSP, headers de segurança."
+    },
+    {
+      "slug": "padrao-de-projeto",
+      "title": "Padrão de projeto (pastas e repositórios)",
+      "description": "Padrão de pastas e repositórios de projeto - nomes NN.<projeto>.<componente>, o que vai em cada pasta, organização da 00.documentation, proibições na raiz, raiz sem git, .claude/, mídia acima de 50 MB fora do git, referências antes de renomear, registro no index.html do SoftwareHub e onde ficam testes, evidências e checklists. Use ao criar projeto, criar repositório, mover ou renomear pasta, organizar arquivos fora do lugar."
+    },
+    {
+      "slug": "padrao-frontend",
+      "title": "Padrão de frontend",
+      "description": "Padrões obrigatórios de frontend Angular - favicon e index.html, modais, StorageService criptografado, padrão de login, medidor de senha, máscaras, maxlength, CSS consistente, auth.guard com expiração real, interceptor de 401, fileReplacements, toast por layout, zoneless (NG0908), segurança do admin e testes E2E Playwright por tela. Use em tela nova, formulário, login, modal, guard, interceptor, angular.json, admin frontend."
+    },
+    {
+      "slug": "penteste-online-gratis",
+      "title": "Penteste online gratuito e autorizado",
+      "description": "Planejar e executar verificações externas autorizadas, gratuitas e não destrutivas contra sites, com descoberta de ativos, HTTP, portas permitidas e evidência reproduzível. Não executa exploração, credential stuffing, exfiltração ou bypass."
+    },
+    {
+      "slug": "revisao-pre-pr",
+      "title": "Revisão pré-PR por lentes",
+      "description": "Revisão obrigatória antes de commit final, PR ou entrega, feita por subagente com contexto novo, usando lentes escolhidas pelo risco do diff. Somente leitura."
+    },
+    {
+      "slug": "seguranca-login",
+      "title": "Segurança de cadastro e login (regra 0000)",
+      "description": "Regra 0000 de segurança de cadastro e login - validação de CPF/CNPJ/telefone/e-mail, unicidade, ativação dupla por e-mail e WhatsApp, CAPTCHA após 3 falhas, bloqueio de 30 min após 5, mensagem neutra, tabelas login_attempts e activation_tokens. Use em cadastro, login, ativação de conta, CAPTCHA, recuperação de senha, rate limit de autenticação."
+    },
+    {
+      "slug": "seguranca-servidor",
+      "title": "Segurança de servidor, segredos e git",
+      "description": "Segurança de servidor, firewall, segredos e git - nunca abrir porta, iptables sem derrubar Docker, whitelist, Cloudflare, Mongo local, arquivos sensíveis no servidor, pasta de secrets, arquivos proibidos no git e .gitignore modelo, auditoria de segurança de projeto novo, WAHA, watcher/terminais e guarda do ffmpeg. Use em firewall, iptables, UFW, porta, SSH, IP, Cloudflare, .gitignore, commit de config, auditoria de segurança, matar processo, WAHA."
+    },
+    {
+      "slug": "tarefas-utf8",
+      "title": "Tarefas via HTTP: UTF-8 de ponta a ponta (regra -499999)",
+      "description": "Criar ou atualizar tarefa por HTTP preservando UTF-8 de ponta a ponta - serialização explícita, transporte seguro (curl --data-binary @arquivo), proibição de curl -d com acento, subprocess com encoding, servidor rejeitando UTF-8 inválido com 400, leitura de volta e os 4 casos de validação. Use ao criar ou atualizar tarefa via HTTP, mexer no watcher, no endpoint de tarefas ou em prompt que manda criar tarefa."
+    },
+    {
+      "slug": "teste-no-sistema",
+      "title": "Teste no sistema",
+      "description": "Prova obrigatória de que o desenvolvimento funciona de verdade antes de dizer que terminou - build de produção 0 erros, testes automatizados, uso real da tela/endpoint com evidência e regressão."
     }
   ],
   "definition": "AGENT.md",
