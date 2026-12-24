@@ -1,14 +1,14 @@
 # Instalar o agente Cipher
 
-Este agente e um conjunto de arquivos markdown: uma definicao (`AGENT.md`) e varias skills
-(`skills/<slug>/SKILL.md`). Funciona em qualquer CLI de agente — o que muda e onde os
-arquivos sao colocados.
+Este agente é um conjunto de arquivos markdown: uma definição (`AGENT.md`) e várias skills
+(`skills/<slug>/SKILL.md`). Funciona em qualquer CLI de agente; o que muda é onde os
+arquivos são colocados.
 
 ## 1. Clonar
 
 ```bash
-git clone https://github.com/WallysonDuarte/agente-cipher.git
-cd agente-cipher
+git clone https://github.com/WallysonDuarte/agente-seguranca-cipher.git
+cd agente-seguranca-cipher
 ```
 
 ## 2. Instalar a CLI e carregar o agente
@@ -25,10 +25,10 @@ irm https://claude.ai/install.ps1 | iex
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-- **Definicao do agente:** `~/.claude/CLAUDE.md (ou .claude/agents/<nome>.md no projeto)`
+- **Definição do agente:** `~/.claude/CLAUDE.md (ou .claude/agents/<nome>.md no projeto)`
 - **Skills:** `~/.claude/skills/`
 - **Executar:** `claude -p "<pedido>"`
-- Le `skills/<slug>/SKILL.md` nativamente e ativa a skill pela `description`.
+- Lê `skills/<slug>/SKILL.md` nativamente e ativa a skill pela `description`.
 
 ### Codex
 
@@ -42,10 +42,10 @@ irm https://chatgpt.com/codex/install.ps1 | iex
 npm i -g @openai/codex
 ```
 
-- **Definicao do agente:** `AGENTS.md (concatene AGENT.md + as skills que for usar)`
+- **Definição do agente:** `AGENTS.md (concatene AGENT.md + as skills que for usar)`
 - **Skills:** `AGENTS.md na raiz do projeto`
 - **Executar:** `codex exec --skip-git-repo-check "<pedido>"`
-- Nao tem carregamento automatico de skills: cole o conteudo em `AGENTS.md`.
+- Não tem carregamento automático de skills: cole o conteúdo em `AGENTS.md`.
 
 ### Grok
 
@@ -56,13 +56,13 @@ irm https://x.ai/cli/install.ps1 | iex
 
 ```bash
 # macOS / Linux
-ver instrucoes oficiais da CLI
+ver instruções oficiais da CLI
 ```
 
-- **Definicao do agente:** `AGENT.md via prompt inicial`
+- **Definição do agente:** `AGENT.md via prompt inicial`
 - **Skills:** `passado no prompt`
 - **Executar:** `grok -p "<pedido>"`
-- Use modo one-shot com o AGENT.md no inicio do prompt.
+- Use o modo one-shot com o AGENT.md no início do prompt.
 
 ### Antigravity
 
@@ -73,13 +73,13 @@ irm https://antigravity.google/cli/install.ps1 | iex
 
 ```bash
 # macOS / Linux
-ver instrucoes oficiais da CLI
+ver instruções oficiais da CLI
 ```
 
-- **Definicao do agente:** `AGENT.md via prompt inicial`
+- **Definição do agente:** `AGENT.md via prompt inicial`
 - **Skills:** `passado no prompt`
 - **Executar:** `agy -p "<pedido>"`
-- Binario `agy`. Nao le arquivos de instrucao automaticamente.
+- Binário `agy`. Não lê arquivos de instrução automaticamente.
 
 ### Hermes
 
@@ -90,10 +90,10 @@ iex (irm https://hermes-agent.nousresearch.com/install.ps1)
 
 ```bash
 # macOS / Linux
-ver instrucoes oficiais da CLI
+ver instruções oficiais da CLI
 ```
 
-- **Definicao do agente:** `AGENT.md via prompt inicial`
+- **Definição do agente:** `AGENT.md via prompt inicial`
 - **Skills:** `passado no prompt`
 - **Executar:** `hermes`
 - Requer API key de um provider (ex.: OpenRouter) antes do primeiro uso.
@@ -110,10 +110,10 @@ ver instrucoes oficiais da CLI
 curl -fsSL https://openclaw.ai/install.sh | bash
 ```
 
-- **Definicao do agente:** `AGENT.md como instrucao do agente`
+- **Definição do agente:** `AGENT.md como instrução do agente`
 - **Skills:** `~/.openclaw/skills/`
 - **Executar:** `openclaw agent --local -m "<pedido>"`
-- Suporta slash commands e selecao de modelo.
+- Suporta slash commands e seleção de modelo.
 
 ### OpenCode
 
@@ -127,10 +127,10 @@ irm https://opencode.ai/install | iex
 curl -fsSL https://opencode.ai/install | bash
 ```
 
-- **Definicao do agente:** `AGENTS.md`
+- **Definição do agente:** `AGENTS.md`
 - **Skills:** `AGENTS.md na raiz do projeto`
 - **Executar:** `opencode`
-- Le `AGENTS.md` do projeto; cole o AGENT.md ali.
+- Lê `AGENTS.md` do projeto; cole o AGENT.md ali.
 
 ### Kimi Code
 
@@ -141,26 +141,26 @@ irm https://code.kimi.com/kimi-code/install.ps1 | iex
 
 ```bash
 # macOS / Linux
-ver instrucoes oficiais da CLI
+ver instruções oficiais da CLI
 ```
 
-- **Definicao do agente:** `AGENT.md via prompt inicial`
+- **Definição do agente:** `AGENT.md via prompt inicial`
 - **Skills:** `passado no prompt`
 - **Executar:** `kimi -p "<pedido>"`
 - Modo one-shot com `-p`.
 
-## 3. Receita rapida (qualquer CLI sem suporte nativo a skills)
+## 3. Receita rápida (qualquer CLI sem suporte nativo a skills)
 
 ```bash
-# Monta um unico arquivo de instrucao com o agente + todas as skills
+# Monta um único arquivo de instrução com o agente + todas as skills
 cat AGENT.md skills/*/SKILL.md > AGENTS.md
 ```
 
-Depois aponte a CLI para `AGENTS.md` (ou cole o conteudo como instrucao de sistema).
+Depois aponte a CLI para `AGENTS.md` (ou cole o conteúdo como instrução de sistema).
 
 ## 4. Usar apenas uma skill
 
-Cada `SKILL.md` e autocontido: pode ser usado isolado, sem o resto do repositorio.
+Cada `SKILL.md` é autocontido: pode ser usado isolado, sem o resto do repositório.
 
 ```bash
 cat skills/auditoria-de-aplicacao/SKILL.md
@@ -168,8 +168,8 @@ cat skills/auditoria-de-aplicacao/SKILL.md
 
 ## Apoie este trabalho
 
-Os 9 agentes sao mantidos de forma independente e publicados abertamente.
-Se este material te poupou tempo, voce pode retribuir com um cafe:
+Os 9 agentes são mantidos de forma independente e publicados abertamente.
+Se este material te poupou tempo, você pode retribuir com um café:
 
 <a href="https://buy.stripe.com/bJefZi3wJ4JH18WeuEgA800">
 <img src="https://img.shields.io/badge/Apoie--me-R$%2010-c0392b?style=for-the-badge&logo=stripe&logoColor=white" alt="Apoie-me com R$ 10" />

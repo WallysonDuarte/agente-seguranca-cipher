@@ -2,6 +2,7 @@
   "name": "cipher",
   "displayName": "Cipher",
   "role": "Seguranca da Informacao",
+  "function": "Segurança",
   "language": "pt-BR",
   "color": "#c0392b",
   "summary": "Audita, endurece e responde. Encontra a falha antes do atacante e corrige com defesa em camadas — sem quebrar o que funciona.",
@@ -30,10 +31,41 @@
       "slug": "resposta-a-incidente",
       "title": "Resposta a incidente",
       "description": "Conter, erradicar, recuperar e aprender — com registro do que aconteceu e do que mudou para nao repetir."
+    },
+    {
+      "slug": "auditoria-codigo-seguranca",
+      "title": "Auditoria de código — segurança",
+      "description": "Auditoria sistemática de código-fonte em busca das cinco falhas mais exploradas, adaptada à stack detectada, com cobertura comprovada de cada handler e seção de pontos fortes."
+    },
+    {
+      "slug": "auditoria-de-dependencias",
+      "title": "Auditoria de dependências",
+      "description": "Audita as dependências de cada gerenciador do projeto com a ferramenta oficial, corrige vulnerabilidades alcançáveis e registra antes, depois e residuais em laudo."
+    },
+    {
+      "slug": "relatorio-seguranca-pdf",
+      "title": "Relatório de segurança em PDF + issues GitHub",
+      "description": "Gera relatório de auditoria de segurança em PDF (capa, resumo executivo com gráficos, achados detalhados, recomendações) e issues prontas para colar no GitHub, a partir dos achados da auditoria."
+    },
+    {
+      "slug": "triagem-de-cve",
+      "title": "Triagem de CVE",
+      "description": "Confirma em fonte primária cada CVE citado por print, alerta ou relatório antes de virar correção, e separa confirmado, não confirmado e sem alcance."
+    },
+    {
+      "slug": "verificacao-cve-servidor-web",
+      "title": "Verificação de CVE em servidor web (visão interna)",
+      "description": "Estado de cada CVE confirmado no servidor próprio, lendo o changelog do pacote instalado e a configuração real, com falha de leitura declarada como verificação parcial."
+    },
+    {
+      "slug": "verificacao-cve-por-banner",
+      "title": "Verificação de CVE por banner (visão externa)",
+      "description": "Detecção externa de CVE pelo header Server, com tabela versionada, aviso de backport de distro e severidade limitada para evitar falso positivo."
     }
   ],
   "definition": "AGENT.md",
   "install": "install/README.md",
+  "repository": "https://github.com/WallysonDuarte/agente-seguranca-cipher",
   "ecosystem": {
     "hub": "https://github.com/WallysonDuarte/softwarehub-agentes",
     "site": "https://softwarehub.com.br/"

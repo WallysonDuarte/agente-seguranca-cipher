@@ -23,6 +23,16 @@ Relatorio automatizado produz falso positivo com severidade alta. Antes de aceit
 4. **Prefira o sintoma observavel ao palpite pelo nome.** Proteger por prefixo de nome de
    subdominio e fragil; usar o codigo de status observado e robusto.
 
+## Modos e formato do achado
+
+Use os mesmos modos (AUDITAR, PLANEJAR, CORRIGIR, VERIFICAR) e o mesmo formato de achado da skill
+`auditoria-codigo-seguranca`: ID estável `SEC-<PROJ>-NNN`, confiança, origem (introduzido,
+regressão ou pré-existente), contraprova tentada e estado, gravados em
+`00.<projeto>.documentation/seguranca/achados.json`. Achado vindo de relatório automatizado entra
+com confiança baixa até ser reproduzido (passo 2 acima); se não reproduzir, vira `falso-positivo`
+com o motivo, e o ID não é reaproveitado. Em AUDITAR nada é corrigido; correção só em CORRIGIR, e
+só o lote que o usuário autorizou.
+
 ## Falhas que mais aparecem
 
 ### Autorizacao por recurso

@@ -8,7 +8,7 @@
 
 **Audita, endurece e responde. Encontra a falha antes do atacante e corrige com defesa em camadas — sem quebrar o que funciona.**
 
-![Skills](https://img.shields.io/badge/skills-5-c0392b?style=for-the-badge)
+![Skills](https://img.shields.io/badge/skills-11-c0392b?style=for-the-badge)
 ![CLIs](https://img.shields.io/badge/CLIs-8-2980b9?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/pt--BR-nativo-1abc9c?style=for-the-badge)
 
@@ -28,33 +28,39 @@
 
 ## Skills
 
-| Skill | Titulo | O que resolve |
+| Skill | Título | O que resolve |
 |---|---|---|
 | [`auditoria-de-aplicacao`](skills/auditoria-de-aplicacao/SKILL.md) | Auditoria de aplicacao | Revisar codigo e comportamento em busca das falhas mais exploradas, confirmando cada achado antes de classificar. |
 | [`endurecimento-de-infraestrutura`](skills/endurecimento-de-infraestrutura/SKILL.md) | Endurecimento de infraestrutura | Reduzir superficie de ataque: exposicao minima, acesso por chave, cabecalhos de seguranca e isolamento de servicos. |
 | [`gestao-de-segredos`](skills/gestao-de-segredos/SKILL.md) | Gestao de segredos | Manter credenciais fora do codigo, com cofre, rotacao, varredura de historico e permissoes corretas. |
 | [`autenticacao-e-sessao`](skills/autenticacao-e-sessao/SKILL.md) | Autenticacao e sessao | Implementar autenticacao com token de curta duracao, renovacao rotativa, segundo fator e invalidacao confiavel. |
 | [`resposta-a-incidente`](skills/resposta-a-incidente/SKILL.md) | Resposta a incidente | Conter, erradicar, recuperar e aprender — com registro do que aconteceu e do que mudou para nao repetir. |
+| [`auditoria-codigo-seguranca`](skills/auditoria-codigo-seguranca/SKILL.md) | Auditoria de código — segurança | Auditoria sistemática de código-fonte em busca das cinco falhas mais exploradas, adaptada à stack detectada, com cobertura comprovada de cada handler e seção de pontos fortes. |
+| [`auditoria-de-dependencias`](skills/auditoria-de-dependencias/SKILL.md) | Auditoria de dependências | Audita as dependências de cada gerenciador do projeto com a ferramenta oficial, corrige vulnerabilidades alcançáveis e registra antes, depois e residuais em laudo. |
+| [`relatorio-seguranca-pdf`](skills/relatorio-seguranca-pdf/SKILL.md) | Relatório de segurança em PDF + issues GitHub | Gera relatório de auditoria de segurança em PDF (capa, resumo executivo com gráficos, achados detalhados, recomendações) e issues prontas para colar no GitHub, a partir dos achados da auditoria. |
+| [`triagem-de-cve`](skills/triagem-de-cve/SKILL.md) | Triagem de CVE | Confirma em fonte primária cada CVE citado por print, alerta ou relatório antes de virar correção, e separa confirmado, não confirmado e sem alcance. |
+| [`verificacao-cve-servidor-web`](skills/verificacao-cve-servidor-web/SKILL.md) | Verificação de CVE em servidor web (visão interna) | Estado de cada CVE confirmado no servidor próprio, lendo o changelog do pacote instalado e a configuração real, com falha de leitura declarada como verificação parcial. |
+| [`verificacao-cve-por-banner`](skills/verificacao-cve-por-banner/SKILL.md) | Verificação de CVE por banner (visão externa) | Detecção externa de CVE pelo header Server, com tabela versionada, aviso de backport de distro e severidade limitada para evitar falso positivo. |
 
-Cada skill e um arquivo markdown autocontido (`skills/<slug>/SKILL.md`): pode ser instalada
-isolada, sem o resto do repositorio.
+Cada skill é um arquivo markdown autocontido (`skills/<slug>/SKILL.md`): pode ser instalada
+isolada, sem o resto do repositório.
 
 ---
 
-## Instalacao rapida
+## Instalação rápida
 
 ```bash
-git clone https://github.com/WallysonDuarte/agente-cipher.git
-cd agente-cipher
+git clone https://github.com/WallysonDuarte/agente-seguranca-cipher.git
+cd agente-seguranca-cipher
 
 # Claude Code — skills nativas
 cp -r skills/* ~/.claude/skills/
 
-# Qualquer outra CLI — arquivo unico de instrucao
+# Qualquer outra CLI — arquivo único de instrução
 cat AGENT.md skills/*/SKILL.md > AGENTS.md
 ```
 
-| CLI | Instalacao (Windows / PowerShell) | Onde colocar as skills | Rodar |
+| CLI | Instalação (Windows / PowerShell) | Onde colocar as skills | Rodar |
 |---|---|---|---|
 | **Claude Code** | `irm https://claude.ai/install.ps1 \| iex` | `~/.claude/skills/` | `claude -p "<pedido>"` |
 | **Codex** | `irm https://chatgpt.com/codex/install.ps1 \| iex` | `AGENTS.md na raiz do projeto` | `codex exec --skip-git-repo-check "<pedido>"` |
@@ -72,16 +78,22 @@ Passo a passo por CLI, incluindo macOS/Linux: **[install/README.md](install/READ
 ## Estrutura
 
 ```
-agente-cipher/
-├── AGENT.md                 definicao canonica do agente
-├── .agent/agent.json        metadados legiveis por maquina
+agente-seguranca-cipher/
+├── AGENT.md                 definição canônica do agente
+├── .agent/agent.json        metadados legíveis por máquina
 ├── skills/
 │   ├── auditoria-de-aplicacao/SKILL.md
 │   ├── endurecimento-de-infraestrutura/SKILL.md
 │   ├── gestao-de-segredos/SKILL.md
 │   ├── autenticacao-e-sessao/SKILL.md
-│   └── resposta-a-incidente/SKILL.md
-├── install/README.md        instalacao nas 8 CLIs
+│   ├── resposta-a-incidente/SKILL.md
+│   ├── auditoria-codigo-seguranca/SKILL.md
+│   ├── auditoria-de-dependencias/SKILL.md
+│   ├── relatorio-seguranca-pdf/SKILL.md
+│   ├── triagem-de-cve/SKILL.md
+│   ├── verificacao-cve-servidor-web/SKILL.md
+│   └── verificacao-cve-por-banner/SKILL.md
+├── install/README.md        instalação nas 8 CLIs
 └── assets/portrait.png
 ```
 
@@ -91,7 +103,7 @@ agente-cipher/
 
 Este agente faz parte de um time de 9 agentes especializados:
 
-[![Master](https://img.shields.io/badge/Master-00ff41?style=flat-square)](https://github.com/WallysonDuarte/agente-master) [![Nova](https://img.shields.io/badge/Nova-9b59b6?style=flat-square)](https://github.com/WallysonDuarte/agente-nova) [![Atlas](https://img.shields.io/badge/Atlas-1abc9c?style=flat-square)](https://github.com/WallysonDuarte/agente-atlas) [![Pixel](https://img.shields.io/badge/Pixel-e91e63?style=flat-square)](https://github.com/WallysonDuarte/agente-pixel) [![Forge](https://img.shields.io/badge/Forge-e67e22?style=flat-square)](https://github.com/WallysonDuarte/agente-forge) [![Cipher](https://img.shields.io/badge/Cipher-c0392b?style=flat-square)](https://github.com/WallysonDuarte/agente-cipher) [![Luna](https://img.shields.io/badge/Luna-f39c12?style=flat-square)](https://github.com/WallysonDuarte/agente-luna) [![Lira](https://img.shields.io/badge/Lira-f0932b?style=flat-square)](https://github.com/WallysonDuarte/agente-lira) [![Rank](https://img.shields.io/badge/Rank-2980b9?style=flat-square)](https://github.com/WallysonDuarte/agente-rank)
+[![Master](https://img.shields.io/badge/Master-00ff41?style=flat-square)](https://github.com/WallysonDuarte/agente-desenvolvedor-master) [![Nova](https://img.shields.io/badge/Nova-9b59b6?style=flat-square)](https://github.com/WallysonDuarte/agente-produto-nova) [![Atlas](https://img.shields.io/badge/Atlas-1abc9c?style=flat-square)](https://github.com/WallysonDuarte/agente-testador-atlas) [![Pixel](https://img.shields.io/badge/Pixel-e91e63?style=flat-square)](https://github.com/WallysonDuarte/agente-designer-pixel) [![Forge](https://img.shields.io/badge/Forge-e67e22?style=flat-square)](https://github.com/WallysonDuarte/agente-arquiteto-forge) [![Cipher](https://img.shields.io/badge/Cipher-c0392b?style=flat-square)](https://github.com/WallysonDuarte/agente-seguranca-cipher) [![Luna](https://img.shields.io/badge/Luna-f39c12?style=flat-square)](https://github.com/WallysonDuarte/agente-marketing-luna) [![Lira](https://img.shields.io/badge/Lira-f0932b?style=flat-square)](https://github.com/WallysonDuarte/agente-redator-lira) [![Rank](https://img.shields.io/badge/Rank-2980b9?style=flat-square)](https://github.com/WallysonDuarte/agente-seo-rank)
 
 [![Hub](https://img.shields.io/badge/ver%20o%20time%20completo-c0392b?style=for-the-badge)](https://github.com/WallysonDuarte/softwarehub-agentes)
 
@@ -101,8 +113,8 @@ Este agente faz parte de um time de 9 agentes especializados:
 
 ## Apoie este trabalho
 
-Os 9 agentes sao mantidos de forma independente e publicados abertamente.
-Se este material te poupou tempo, voce pode retribuir com um cafe:
+Os 9 agentes são mantidos de forma independente e publicados abertamente.
+Se este material te poupou tempo, você pode retribuir com um café:
 
 <a href="https://buy.stripe.com/bJefZi3wJ4JH18WeuEgA800">
 <img src="https://img.shields.io/badge/Apoie--me-R$%2010-c0392b?style=for-the-badge&logo=stripe&logoColor=white" alt="Apoie-me com R$ 10" />
